@@ -6,43 +6,52 @@
     <title>Our Community Webring</title>
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/png" href="image.png">
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 </head>
 <body>
     <div class="container">
 
         <header>
             <div class="logo">
-                
+
                 <!-- <span class="icon"></span> -->
                     <h1>
                     backdoor
+                    <br>
                     <a
                         href="/join"
-                        style="font-size: 16px; color: #B58CFF;"
+                        style="font-size: 16px;"
+                        class="navbar-links"
                     >
-                        (join us?)
+                        (join Webring?)
                     </a>
                     <a
                         href="/about"
-                        style="font-size: 16px; color: #B58CFF; margin-left: 8px;"
+                        style="font-size: 16px;margin-left: 8px;"
+                        class="navbar-links"
                     >
-                        (about)
+                        (tell Me More!)
                     </a>
                     </h1>            </div>
-            <p class="subtitle">developers from all four VIT campuses, connected through the open web.</p>
         </header>
 
         <hr class="divider">
 
         <section class="about-section">
             <div class="about-block">
-                <h2>what's this?</h2>
-                
-                <p>a student-run community of developers from VIT Vellore, Chennai, AP, and Bhopal. We build projects, contribute to open source, write blogs, and maintain our own corners of the internet. This webring links our personal websites together so you can discover interesting people and the things they're building.</p>
+                <h2>What's this?</h2>
+                <div class="hero-section">
+                    <div class="hero-about">
+                        <p>
+                            A student hosted <a href="https://en.wikipedia.org/wiki/Webring">webring</a> for students of <a href="https://vit.ac.in/">Vellore Institute of Technology</a> across all 4 campuses.
+                            This webring links our personal websites together so you can discover interesting people and the things they're working on.
+                            Consider <a href="/join">joining us</a> if you're from VIT!!<br>
+                            <img src="https://counter.theindiandev.in/@:vitwebring?theme=rule34" alt="View counter">
+                        </p>
+                    </div>
+                    <div class="hero-ame">
+                        <img src="sicp-ame.png" alt="Ame chan from Needy Streamer Overload studying SICP">
+                    </div>
+                </div>
                 <div class="webring-nav">
                     <span>try it out:</span>
                     <a href="#" id="btn-prev" class="ring-link" aria-label="Go to the previous site in the webring">← prev</a>
@@ -55,7 +64,7 @@
 
         <section class="members-section">
             <h2>members<span class="member-count" id="member-count"></span></h2>
-            
+
             <div class="members-grid" id="members-grid">
                 </div>
         </section>
@@ -63,7 +72,7 @@
 
     <footer class="site-footer">
         <img src="cats-camping-camping.gif" alt="Cats Camping">
-        <p>built for curious people, shared links, and small corners of the web.</p>
+        <p>keep the web free of algorithmic content feeders! Support the indie web</p>
     </footer>
 
         <script>
@@ -74,26 +83,26 @@
                 throw new Error(`members request failed with ${response.status}`);
             }
             const members = await response.json();
-            
+
             const memberCountEl = document.getElementById('member-count');
             if (memberCountEl) {
                 memberCountEl.textContent = `(${members.length})`;
             }
 
             const grid = document.getElementById('members-grid');
-            grid.innerHTML = ''; 
-            
+            grid.innerHTML = '';
+
             members.forEach(member => {
                 const displayUrl = member.url.replace(/^https?:\/\//, '');
                 const gitAccountUrl = member.git_acc;
                 // Github, Forgejo support <git forge url>/user.png?size=64 URL
-                const avatarUrl = `${gitAccountUrl}.png?size=64`; 
-                
+                const avatarUrl = `${gitAccountUrl}.png?size=64`;
+
                 const cardHTML = `
                 <div class="member-card">
                     <div class="member-header">
                         <img src="${avatarUrl}" alt="${member.name}'s avatar" class="avatar" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22 fill=%22%23222%22><rect width=%22100%22 height=%22100%22/></svg>'">
-                        
+
                         <div class="member-info">
                             <a href="${member.url}" target="_blank" class="member-name">
                                 ${member.name} <span class="external-icon">↗</span>
@@ -104,7 +113,7 @@
                     <p class="member-batch">${member.batch}</p>
                 </div>
                 `;
-                
+
                 grid.innerHTML += cardHTML;
             });
 
@@ -115,11 +124,11 @@
 
             let currentIndex = 0;
 
-            
+
 
 
             btnNext.addEventListener('click', (e) => {
-                e.preventDefault(); 
+                e.preventDefault();
                 currentIndex = (currentIndex + 1) % members.length;
                 window.location.href = members[currentIndex].url;
             });
@@ -132,7 +141,7 @@
 
             btnRandom.addEventListener('click', (e) => {
                 e.preventDefault();
-                
+
                 const validMembers = members.filter(member => {
                     return !window.location.href.includes(member.url);
                 });
@@ -142,7 +151,7 @@
                 const randomIndex = Math.floor(Math.random() * pool.length);
                 window.location.href = pool[randomIndex].url;
             });
-            
+
             } catch (error) {
             console.error("Error loading webring members:", error);
             document.getElementById('members-grid').innerHTML = '<p class="empty">Failed to load members.</p>';
