@@ -390,6 +390,10 @@ header {
     text-align: center;
 }
 
+.footer-img {
+    overflow: hidden;
+}
+
 @media (max-width: 800px) {
     .about-section {
         grid-template-columns: 1fr;
